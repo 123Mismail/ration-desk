@@ -229,6 +229,50 @@ export function createRationDesk(saved?: DeskData): RationDesk {
     return { ok: true, slip: lines.join("\n"), package: pkg };
   }
 
+  // R22–R26: produce a summary report for a given calendar month
+  function getMonthlyReport(month: string): MonthlyReport {
+    // R23: distributions in this month
+    const servedCnics = new Set(
+      distributions.filter((d) => d.month === month).map((d) => d.cnic)
+    );
+
+    // R23: count of distinct families served
+    const familiesServed = servedCnics.size;
+
+    // R24: by-area breakdown — all 5 areas start at 0
+    const byArea: Record<Area, number> = {
+      "Naya Nazimabad": 0,
+      "Orangi": 0,
+      "Korangi": 0,
+      "Lyari": 0,
+      "Malir": 0,
+    };
+
+    // R25: stock used — all 5 items start at 0
+    const stockUsed: Record<Item, number> = {
+      flour: 0, rice: 0, sugar: 0, oil: 0, daal: 0,
+    };
+
+    for (const cnic of servedCnics) {
+      const family = families.find((f) => f.cnic === cnic);
+      if (!family) continue;
+      // R24: increment area count
+      byArea[family.area as Area] += 1;
+      // R25: add package amounts to stock used
+      const pkg = getPackage(family.members);
+      for (const item of ITEMS) {
+        stockUsed[item] += pkg[item];
+      }
+    }
+
+    // R26: eligible families not served this month, in registration order
+    const notServed = families
+      .filter((f) => f.status === "eligible" && !servedCnics.has(f.cnic))
+      .map((f) => f.cnic);
+
+    return { familiesServed, byArea, stockUsed, notServed };
+  }
+
   return {
     registerFamily,
     getFamily,
@@ -238,7 +282,6 @@ export function createRationDesk(saved?: DeskData): RationDesk {
     getLowStockItems,
     getPackage,
     distribute,
-    // Remaining features — not built yet
-    getMonthlyReport(): MonthlyReport { throw new Error("Not built yet"); },
+    getMonthlyReport,
   };
 }

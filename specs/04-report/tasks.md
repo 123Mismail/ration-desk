@@ -9,7 +9,7 @@
 
 ## Code tasks
 
-- [ ] 1 (R22–R26): Implement `getMonthlyReport(month)` — filter distributions by month, count families served, build byArea and stockUsed with all 5 keys always present, build notServed from eligible families not in that month's distributions | Files: lib/ration-desk.ts | Done when: all 14 report tests pass
+- [x] 1 (R22–R26): Implement `getMonthlyReport(month)` — filter distributions by month, count families served, build byArea and stockUsed with all 5 keys always present, build notServed from eligible families not in that month's distributions | Files: lib/ration-desk.ts | Done when: all 14 report tests pass
 
 - [ ] 2: Build the report page — month picker (defaults to current month), summary card (families served), by-area table (all 5 areas), stock-used table (all 5 items), not-served table (masked CNIC + name), CSV download button | Files: app/report/page.tsx | Done when: page loads at /report, picking a month shows correct data, CSV downloads with correct content
 
