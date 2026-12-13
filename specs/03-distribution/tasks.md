@@ -13,8 +13,8 @@
 
 - [x] 2: Extend `getData()` to include `distributions` and `slipCounter` — restore both from saved data on `createRationDesk(saved)` so slip numbers and served history survive page refresh | Files: lib/ration-desk.ts | Done when: distribute, refresh, slip number continues from where it left off (manual check)
 
-- [ ] 3: Build the distribution page — CNIC input, date picker, Give Ration button, slip card on success (slip number, name, masked CNIC, area, date, package type, item quantities), error message on refusal | Files: app/distribution/page.tsx | Done when: page loads at /distribution, form distributes, slip appears, refusals show reason
+- [x] 3: Build the distribution page — CNIC input, date picker, Give Ration button, slip card on success (slip number, name, masked CNIC, area, date, package type, item quantities), error message on refusal | Files: app/distribution/page.tsx | Done when: page loads at /distribution, form distributes, slip appears, refusals show reason
 
-- [ ] 4: Add localStorage — save `getData()` after every distribution, load saved data on mount inside `useEffect` | Files: app/distribution/page.tsx | Done when: distribute, refresh, slip number increments correctly on next distribution
+- [x] 4: Add localStorage — save `getData()` after every distribution, load saved data on mount inside `useEffect` | Files: app/distribution/page.tsx | Done when: distribute, refresh, slip number increments correctly on next distribution
 
-- [ ] 5 (final): Run `npm test` and `npm run build`, set spec status to Done, check all tasks are ticked | Files: specs/03-distribution/spec.md | Done when: all 73 tests green (58 previous + 15 distribution), build passes with no errors
+- [x] 5 (final): Run `npm test` and `npm run build`, set spec status to Done, check all tasks are ticked | Files: specs/03-distribution/spec.md | Done when: all 73 tests green (58 previous + 15 distribution), build passes with no errors
