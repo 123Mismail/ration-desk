@@ -9,7 +9,7 @@
 
 ## Code tasks
 
-- [ ] 1 (R9): Implement `maskCnic(cnic)` — replace the 7 middle digits with `*******` | Files: lib/ration-desk.ts | Done when: R9-a and R9-b pass
+- [x] 1 (R9): Implement `maskCnic(cnic)` — replace the 7 middle digits with `*******` | Files: lib/ration-desk.ts | Done when: R9-a and R9-b pass
 
 - [ ] 2 (R1–R7, R10): Implement `createRationDesk()` with `registerFamily()` and `getFamily()` — validate all fields in order (name, CNIC, phone, area, members, income, duplicate CNIC), save valid family, return error for invalid | Files: lib/ration-desk.ts | Done when: R1-a, R1-b, R1-c, R2-a–d, R3-a–d, R4-a–f, R5-a–e, R6-a–d, R7-a, R10-a, R10-b all pass
 
