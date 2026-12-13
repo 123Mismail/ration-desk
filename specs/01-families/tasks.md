@@ -23,4 +23,4 @@
 
 - [x] 7: Add navigation menu — links to Families, Stock, Distribution, Report on every page | Files: app/layout.tsx | Done when: menu is visible on all pages and links work
 
-- [ ] 8 (final): Run `npm test` and `npm run build`, set spec status to Done, check all tasks are ticked | Files: specs/01-families/spec.md | Done when: all 38 tests green, build passes with no errors
+- [x] 8 (final): Run `npm test` and `npm run build`, set spec status to Done, check all tasks are ticked | Files: specs/01-families/spec.md | Done when: all 38 tests green, build passes with no errors
