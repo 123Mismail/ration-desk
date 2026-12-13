@@ -1,16 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { createRationDesk } from "@/lib/ration-desk";
 
-// Helper: a valid family to use in R15-a (which needs distribute)
-const validFamily = {
-  name: "Test Family",
-  cnic: "42101-1234567-1",
-  phone: "03001234567",
-  area: "Orangi",
-  members: 4,  // Small package: flour 10, rice 5, sugar 2, oil 2, daal 2
-  income: 20000,
-};
-
 describe("Feature 2: Stock", () => {
 
   // ─── R11: Stock starts at 0 ──────────────────────────────────────────────────
@@ -149,16 +139,8 @@ describe("Feature 2: Stock", () => {
     expect(desk.getLowStockItems()).toContain("rice");
   });
 
-  // ─── R15: Stock never goes below 0 ───────────────────────────────────────────
-
-  it("R15-a: flour = 0, distribution that would reduce it below 0 is refused, stock stays at 0", () => {
-    const desk = createRationDesk();
-    // Register an eligible family (Small: needs flour 10 to distribute)
-    desk.registerFamily(validFamily);
-    // flour is 0 — distribution must be refused
-    const result = desk.distribute("42101-1234567-1", "2026-12-14");
-    expect(result.ok).toBe(false);
-    expect(desk.getStock().flour).toBe(0);
-  });
+  // ─── R15: Stock never goes below 0 ──────────────────────────────────────────
+  // R15-a is tested in tests/03-distribution.test.ts because it requires
+  // distribute() to be implemented (Feature 3).
 
 });
