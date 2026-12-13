@@ -9,9 +9,9 @@
 
 ## Code tasks
 
-- [ ] 1 (R16, R17, R18, R19, R20, R21): Implement `distribute(cnic, date)` — four checks in order (found, eligible, not served this month, enough stock), deduct stock, record distribution, build and return slip with sequential slip number | Files: lib/ration-desk.ts | Done when: all 15 distribution tests pass
+- [x] 1 (R16, R17, R18, R19, R20, R21): Implement `distribute(cnic, date)` — four checks in order (found, eligible, not served this month, enough stock), deduct stock, record distribution, build and return slip with sequential slip number | Files: lib/ration-desk.ts | Done when: all 15 distribution tests pass
 
-- [ ] 2: Extend `getData()` to include `distributions` and `slipCounter` — restore both from saved data on `createRationDesk(saved)` so slip numbers and served history survive page refresh | Files: lib/ration-desk.ts | Done when: distribute, refresh, slip number continues from where it left off (manual check)
+- [x] 2: Extend `getData()` to include `distributions` and `slipCounter` — restore both from saved data on `createRationDesk(saved)` so slip numbers and served history survive page refresh | Files: lib/ration-desk.ts | Done when: distribute, refresh, slip number continues from where it left off (manual check)
 
 - [ ] 3: Build the distribution page — CNIC input, date picker, Give Ration button, slip card on success (slip number, name, masked CNIC, area, date, package type, item quantities), error message on refusal | Files: app/distribution/page.tsx | Done when: page loads at /distribution, form distributes, slip appears, refusals show reason
 
