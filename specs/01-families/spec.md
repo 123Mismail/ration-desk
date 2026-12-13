@@ -33,7 +33,8 @@ Volunteers at the welfare desk need to register families and immediately know if
 
 ### R1 — Name
 - R1-a: Given a registration with an empty name, when it is submitted, then it is refused with an error and nothing is saved.
-- R1-b: Given a registration with name "Ahmed Khan", when submitted with all other fields valid, then it is accepted.
+- R1-b: Given a registration with name "   " (only spaces), when it is submitted, then it is refused with an error and nothing is saved.
+- R1-c: Given a registration with name "Ahmed Khan", when submitted with all other fields valid, then it is accepted.
 
 ### R2 — CNIC format
 - R2-a: Given CNIC "42101-1234567-1", when registered, then it is accepted (correct format).
@@ -49,7 +50,11 @@ Volunteers at the welfare desk need to register families and immediately know if
 
 ### R4 — Area
 - R4-a: Given area "Orangi", when registered, then it is accepted.
-- R4-b: Given area "Defence", when registered, then it is refused with an error and nothing is saved.
+- R4-b: Given area "Naya Nazimabad", when registered, then it is accepted.
+- R4-c: Given area "Korangi", when registered, then it is accepted.
+- R4-d: Given area "Lyari", when registered, then it is accepted.
+- R4-e: Given area "Malir", when registered, then it is accepted.
+- R4-f: Given area "Defence", when registered, then it is refused with an error and nothing is saved.
 
 ### R5 — Members (limits)
 - R5-a: Given members = 1 (minimum), when registered, then it is accepted.
@@ -62,12 +67,13 @@ Volunteers at the welfare desk need to register families and immediately know if
 - R6-a: Given income = 0, when registered with 1 member, then it is accepted and status is "eligible".
 - R6-b: Given income = 20000 (whole number), when registered, then it is accepted.
 - R6-c: Given income = 20000.50 (decimal), when registered, then it is refused with an error and nothing is saved.
+- R6-d: Given income = -1000 (negative), when registered, then it is refused with an error and nothing is saved.
 
 ### R7 — Duplicate CNIC
 - R7-a: Given CNIC "42101-1234567-1" is already registered, when the same CNIC is submitted again, then it is refused with an error and the original record is unchanged.
 
 ### R8 — Eligibility (limits)
-- R8-a: Given a family of 4 with income 32,000 (8,000 per person exactly), when registered, then status is "eligible".
+- R8-a: Given a family of 4 with income 32,000 (8,000 per person exactly), when registered, then status is "eligible" and getFamily returns the saved record.
 - R8-b: Given a family of 4 with income 31,996 (7,999 per person), when registered, then status is "eligible".
 - R8-c: Given a family of 4 with income 32,004 (8,001 per person), when registered, then status is "review".
 - R8-d: Given a family of 4 with income 40,000 (10,000 per person), when registered, then status is "review".
@@ -77,9 +83,11 @@ Volunteers at the welfare desk need to register families and immediately know if
 
 ### R9 — Masked CNIC
 - R9-a: Given CNIC "42101-1234567-1", when maskCnic is called, then it returns "42101-*******-1".
+- R9-b: Given CNIC "35202-9876543-2", when maskCnic is called, then it returns "35202-*******-2".
 
 ### R10 — Reject on error saves nothing
-- R10-a: Given any invalid field, when registered, then nothing is saved and getFamily returns undefined for that CNIC.
+- R10-a: Given an invalid area, when registered, then nothing is saved and getFamily returns undefined for that CNIC.
+- R10-b: Given a CNIC with spaces "42101 1234567 1", when registered, then nothing is saved and getFamily returns undefined.
 
 ## 5. Edge cases
 - Income = 0 with members = 1: income per person is 0 → eligible.

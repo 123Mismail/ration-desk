@@ -29,7 +29,7 @@ describe("Feature 1: Families", () => {
     expect(desk.getFamily("42101-1234567-1")).toBeUndefined();
   });
 
-  it("R1-c: valid name is accepted", () => {
+  it("R1-c: valid name Ahmed Khan is accepted", () => {
     const desk = createRationDesk();
     const result = desk.registerFamily({ ...validFamily, name: "Ahmed Khan" });
     expect(result.ok).toBe(true);
@@ -101,7 +101,31 @@ describe("Feature 1: Families", () => {
     expect(result.ok).toBe(true);
   });
 
-  it("R4-b: invalid area Defence is refused and nothing is saved", () => {
+  it("R4-b: valid area Naya Nazimabad is accepted", () => {
+    const desk = createRationDesk();
+    const result = desk.registerFamily({ ...validFamily, cnic: "42101-1234567-2", area: "Naya Nazimabad" });
+    expect(result.ok).toBe(true);
+  });
+
+  it("R4-c: valid area Korangi is accepted", () => {
+    const desk = createRationDesk();
+    const result = desk.registerFamily({ ...validFamily, cnic: "42101-1234567-3", area: "Korangi" });
+    expect(result.ok).toBe(true);
+  });
+
+  it("R4-d: valid area Lyari is accepted", () => {
+    const desk = createRationDesk();
+    const result = desk.registerFamily({ ...validFamily, cnic: "42101-1234567-4", area: "Lyari" });
+    expect(result.ok).toBe(true);
+  });
+
+  it("R4-e: valid area Malir is accepted", () => {
+    const desk = createRationDesk();
+    const result = desk.registerFamily({ ...validFamily, cnic: "42101-1234567-5", area: "Malir" });
+    expect(result.ok).toBe(true);
+  });
+
+  it("R4-f: invalid area Defence is refused and nothing is saved", () => {
     const desk = createRationDesk();
     const result = desk.registerFamily({ ...validFamily, area: "Defence" });
     expect(result.ok).toBe(false);
@@ -164,6 +188,13 @@ describe("Feature 1: Families", () => {
     expect(desk.getFamily("42101-1234567-1")).toBeUndefined();
   });
 
+  it("R6-d: income = -1000 (negative) is refused and nothing is saved", () => {
+    const desk = createRationDesk();
+    const result = desk.registerFamily({ ...validFamily, income: -1000 });
+    expect(result.ok).toBe(false);
+    expect(desk.getFamily("42101-1234567-1")).toBeUndefined();
+  });
+
   // ─── R7: Duplicate CNIC ─────────────────────────────────────────────────────
 
   it("R7-a: same CNIC registered twice is refused and original record is unchanged", () => {
@@ -177,10 +208,11 @@ describe("Feature 1: Families", () => {
 
   // ─── R8: Eligibility (limits) ───────────────────────────────────────────────
 
-  it("R8-a: 4 members, income 32000 (8000 per person exactly) → eligible", () => {
+  it("R8-a: 4 members, income 32000 (8000 per person exactly) → eligible and family is saved", () => {
     const desk = createRationDesk();
     const result = desk.registerFamily({ ...validFamily, members: 4, income: 32000 });
     expect(result).toMatchObject({ ok: true, status: "eligible" });
+    expect(desk.getFamily("42101-1234567-1")).toMatchObject({ name: "Ahmed Khan", status: "eligible" });
   });
 
   it("R8-b: 4 members, income 31996 (7999 per person) → eligible", () => {
@@ -225,12 +257,22 @@ describe("Feature 1: Families", () => {
     expect(maskCnic("42101-1234567-1")).toBe("42101-*******-1");
   });
 
+  it("R9-b: maskCnic works for any valid CNIC not just one value", () => {
+    expect(maskCnic("35202-9876543-2")).toBe("35202-*******-2");
+  });
+
   // ─── R10: Reject on error saves nothing ─────────────────────────────────────
 
-  it("R10-a: invalid field saves nothing — getFamily returns undefined", () => {
+  it("R10-a: invalid area saves nothing — getFamily returns undefined", () => {
     const desk = createRationDesk();
-    desk.registerFamily({ ...validFamily, phone: "123" }); // invalid phone
+    desk.registerFamily({ ...validFamily, area: "Gulshan" }); // invalid area
     expect(desk.getFamily("42101-1234567-1")).toBeUndefined();
+  });
+
+  it("R10-b: CNIC with spaces saves nothing — getFamily returns undefined", () => {
+    const desk = createRationDesk();
+    desk.registerFamily({ ...validFamily, cnic: "42101 1234567 1" }); // spaces instead of dashes
+    expect(desk.getFamily("42101 1234567 1")).toBeUndefined();
   });
 
 });
