@@ -71,11 +71,20 @@ const LARGE_PACKAGE: Record<Item, number> = { flour: 20, rice: 10, sugar: 4, oil
  */
 export function createRationDesk(saved?: DeskData): RationDesk {
   // Load saved data or start fresh
-  const data = saved as { families?: Family[]; stock?: Record<Item, number> } | undefined;
+  const data = saved as {
+    families?: Family[];
+    stock?: Record<Item, number>;
+    distributions?: { cnic: string; month: string }[];
+    slipCounter?: number;
+  } | undefined;
   const families: Family[] = data?.families ? [...data.families] : [];
   const stock: Record<Item, number> = data?.stock
     ? { ...data.stock }
     : { flour: 0, rice: 0, sugar: 0, oil: 0, daal: 0 };
+  const distributions: { cnic: string; month: string }[] = data?.distributions
+    ? [...data.distributions]
+    : [];
+  let slipCounter: number = data?.slipCounter ?? 1;
 
   function registerFamily(input: FamilyInput): Result<{ status: Status }> {
     // R1: name must not be empty or only spaces
@@ -134,7 +143,7 @@ export function createRationDesk(saved?: DeskData): RationDesk {
   }
 
   function getData(): DeskData {
-    return { families, stock };
+    return { families, stock, distributions, slipCounter };
   }
 
   // R12: add stock for a known item — quantity must be a whole number > 0
@@ -164,6 +173,62 @@ export function createRationDesk(saved?: DeskData): RationDesk {
     return members <= 4 ? { ...SMALL_PACKAGE } : { ...LARGE_PACKAGE };
   }
 
+  // R16–R21: give a ration package to a family
+  function distribute(cnic: string, date: string): Result<{ slip: string; package: Record<Item, number> }> {
+    // R16-a: family must be registered
+    const family = families.find((f) => f.cnic === cnic);
+    if (!family) {
+      return { ok: false, error: "Family not found." };
+    }
+
+    // R16-b/c: family must be eligible
+    if (family.status !== "eligible") {
+      return { ok: false, error: "Family is not eligible." };
+    }
+
+    // R16-d / R21: one ration per calendar month
+    const month = date.slice(0, 7); // "2026-12"
+    if (distributions.some((d) => d.cnic === cnic && d.month === month)) {
+      return { ok: false, error: "Already received this month." };
+    }
+
+    // R19: check every item has enough stock
+    const pkg = getPackage(family.members);
+    for (const item of ITEMS) {
+      if (stock[item] < pkg[item]) {
+        return { ok: false, error: "Not enough stock." };
+      }
+    }
+
+    // R17: deduct stock
+    for (const item of ITEMS) {
+      stock[item] -= pkg[item];
+    }
+
+    // Record distribution
+    distributions.push({ cnic, month });
+
+    // R20: build slip
+    const slipNum = slipCounter++;
+    const packageType = family.members <= 4 ? "Small" : "Large";
+    const UNIT: Record<Item, string> = { flour: "kg", rice: "kg", sugar: "kg", oil: "L", daal: "kg" };
+    const lines = [
+      `Slip #${slipNum}`,
+      `Name: ${family.name}`,
+      `CNIC: ${maskCnic(cnic)}`,
+      `Area: ${family.area}`,
+      `Date: ${date}`,
+      `Package: ${packageType}`,
+      `  Flour:  ${pkg.flour} ${UNIT.flour}`,
+      `  Rice:   ${pkg.rice} ${UNIT.rice}`,
+      `  Sugar:  ${pkg.sugar} ${UNIT.sugar}`,
+      `  Oil:    ${pkg.oil} ${UNIT.oil}`,
+      `  Daal:   ${pkg.daal} ${UNIT.daal}`,
+    ];
+
+    return { ok: true, slip: lines.join("\n"), package: pkg };
+  }
+
   return {
     registerFamily,
     getFamily,
@@ -172,8 +237,8 @@ export function createRationDesk(saved?: DeskData): RationDesk {
     getStock,
     getLowStockItems,
     getPackage,
+    distribute,
     // Remaining features — not built yet
-    distribute(): Result<{ slip: string; package: Record<Item, number> }> { throw new Error("Not built yet"); },
     getMonthlyReport(): MonthlyReport { throw new Error("Not built yet"); },
   };
 }
