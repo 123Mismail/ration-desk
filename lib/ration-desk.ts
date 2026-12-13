@@ -61,14 +61,21 @@ export function maskCnic(cnic: string): string {
   return `${parts[0]}-*******-${parts[2]}`;
 }
 
+// R13: package contents by size
+const SMALL_PACKAGE: Record<Item, number> = { flour: 10, rice: 5, sugar: 2, oil: 2, daal: 2 };
+const LARGE_PACKAGE: Record<Item, number> = { flour: 20, rice: 10, sugar: 4, oil: 4, daal: 4 };
+
 /**
  * Makes a desk. With saved data (from getData), it continues from that data.
  * Each desk keeps its own data: two desks never share families, stock or slips.
  */
 export function createRationDesk(saved?: DeskData): RationDesk {
   // Load saved data or start fresh
-  const data = saved as { families?: Family[] } | undefined;
+  const data = saved as { families?: Family[]; stock?: Record<Item, number> } | undefined;
   const families: Family[] = data?.families ? [...data.families] : [];
+  const stock: Record<Item, number> = data?.stock
+    ? { ...data.stock }
+    : { flour: 0, rice: 0, sugar: 0, oil: 0, daal: 0 };
 
   function registerFamily(input: FamilyInput): Result<{ status: Status }> {
     // R1: name must not be empty or only spaces
@@ -127,18 +134,45 @@ export function createRationDesk(saved?: DeskData): RationDesk {
   }
 
   function getData(): DeskData {
-    return { families };
+    return { families, stock };
+  }
+
+  // R12: add stock for a known item — quantity must be a whole number > 0
+  function addStock(item: string, quantity: number): Result {
+    if (!(ITEMS as readonly string[]).includes(item)) {
+      return { ok: false, error: `Unknown item "${item}". Must be one of: ${ITEMS.join(", ")}.` };
+    }
+    if (!Number.isInteger(quantity) || quantity <= 0) {
+      return { ok: false, error: "Quantity must be a whole number greater than 0." };
+    }
+    stock[item as Item] += quantity;
+    return { ok: true };
+  }
+
+  // R11: return current stock for all 5 items
+  function getStock(): Record<Item, number> {
+    return { ...stock };
+  }
+
+  // R14: return items whose stock is at or below the Large package amount
+  function getLowStockItems(): Item[] {
+    return ITEMS.filter((item) => stock[item] <= LARGE_PACKAGE[item]);
+  }
+
+  // R13: return package contents based on family size
+  function getPackage(members: number): Record<Item, number> {
+    return members <= 4 ? { ...SMALL_PACKAGE } : { ...LARGE_PACKAGE };
   }
 
   return {
     registerFamily,
     getFamily,
     getData,
+    addStock,
+    getStock,
+    getLowStockItems,
+    getPackage,
     // Remaining features — not built yet
-    addStock(): Result { throw new Error("Not built yet"); },
-    getStock(): Record<Item, number> { throw new Error("Not built yet"); },
-    getLowStockItems(): Item[] { throw new Error("Not built yet"); },
-    getPackage(): Record<Item, number> { throw new Error("Not built yet"); },
     distribute(): Result<{ slip: string; package: Record<Item, number> }> { throw new Error("Not built yet"); },
     getMonthlyReport(): MonthlyReport { throw new Error("Not built yet"); },
   };

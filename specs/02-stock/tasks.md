@@ -9,9 +9,9 @@
 
 ## Code tasks
 
-- [ ] 1 (R11, R12, R13): Implement `getStock()`, `addStock(item, quantity)`, and `getPackage(members)` — initialise stock to 0 for all 5 items; validate item is known and quantity is a whole number > 0; accumulate on success; getPackage returns Small for 1–4, Large for 5+ | Files: lib/ration-desk.ts | Done when: R11-a, R12-a–g, R13-a–d all pass
+- [x] 1 (R11, R12, R13): Implement `getStock()`, `addStock(item, quantity)`, and `getPackage(members)` — initialise stock to 0 for all 5 items; validate item is known and quantity is a whole number > 0; accumulate on success; getPackage returns Small for 1–4, Large for 5+ | Files: lib/ration-desk.ts | Done when: R11-a, R12-a–g, R13-a–d all pass
 
-- [ ] 2 (R14): Implement `getLowStockItems()` — return every item whose stock is at or below the Large package amount for that item | Files: lib/ration-desk.ts | Done when: R14-a–f all pass
+- [x] 2 (R14): Implement `getLowStockItems()` — return every item whose stock is at or below the Large package amount for that item | Files: lib/ration-desk.ts | Done when: R14-a–f all pass
 
 - [ ] 3 (R15): Extend `getData()` to include stock — save and restore stock from `localStorage` so it survives page refresh | Files: lib/ration-desk.ts | Done when: addStock, refresh, stock still shows correct values (manual check)
 
