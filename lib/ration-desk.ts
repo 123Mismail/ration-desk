@@ -48,6 +48,7 @@ export type RationDesk = {
   addStock(item: string, quantity: number): Result;
   getStock(): Record<Item, number>;
   getLowStockItems(): Item[];
+  getPackage(members: number): Record<Item, number>;
   distribute(cnic: string, date: string): Result<{ slip: string; package: Record<Item, number> }>; // date like "2026-12-14"
   getMonthlyReport(month: string): MonthlyReport; // month like "2026-12"
   getData(): DeskData;
@@ -137,6 +138,7 @@ export function createRationDesk(saved?: DeskData): RationDesk {
     addStock(): Result { throw new Error("Not built yet"); },
     getStock(): Record<Item, number> { throw new Error("Not built yet"); },
     getLowStockItems(): Item[] { throw new Error("Not built yet"); },
+    getPackage(): Record<Item, number> { throw new Error("Not built yet"); },
     distribute(): Result<{ slip: string; package: Record<Item, number> }> { throw new Error("Not built yet"); },
     getMonthlyReport(): MonthlyReport { throw new Error("Not built yet"); },
   };
