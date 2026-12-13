@@ -17,10 +17,10 @@
 
 - [x] 4: Implement `getData()` — return `{ families }` so the page can save to localStorage, and make `createRationDesk(saved)` load from that saved data | Files: lib/ration-desk.ts | Done when: `npm test` is all green (38 tests pass)
 
-- [ ] 5: Build the families page — registration form (name, CNIC, phone, area dropdown, members, income, Register button), result message after submit, families list table (name, masked CNIC, area, members, status badge) | Files: app/families/page.tsx | Done when: page loads at /families, form registers a family, list shows masked CNIC and status
+- [x] 5: Build the families page — registration form (name, CNIC, phone, area dropdown, members, income, Register button), result message after submit, families list table (name, masked CNIC, area, members, status badge) | Files: app/families/page.tsx | Done when: page loads at /families, form registers a family, list shows masked CNIC and status
 
-- [ ] 6: Add localStorage — save `getData()` after every registration, load saved data inside `useEffect` on mount so data survives page refresh | Files: app/families/page.tsx | Done when: register a family, refresh the page, family still appears in the list
+- [x] 6: Add localStorage — save `getData()` after every registration, load saved data inside `useEffect` on mount so data survives page refresh | Files: app/families/page.tsx | Done when: register a family, refresh the page, family still appears in the list
 
-- [ ] 7: Add navigation menu — links to Families, Stock, Distribution, Report on every page | Files: app/layout.tsx | Done when: menu is visible on all pages and links work
+- [x] 7: Add navigation menu — links to Families, Stock, Distribution, Report on every page | Files: app/layout.tsx | Done when: menu is visible on all pages and links work
 
 - [ ] 8 (final): Run `npm test` and `npm run build`, set spec status to Done, check all tasks are ticked | Files: specs/01-families/spec.md | Done when: all 38 tests green, build passes with no errors
